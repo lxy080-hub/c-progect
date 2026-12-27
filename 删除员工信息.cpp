@@ -4,23 +4,22 @@
 
 
 // 返回：删除成功返回 true，表中没有该姓名返回 false
-bool shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
+int shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
+    int shanchushu=0;
     YuanGong* qianqu = nullptr;
     YuanGong* dangqian = biao.tou;  // 从表头开始遍历
 
-    while (dangqian != nullptr && dangqian->xingming != xingming) {
-        qianqu = dangqian;
-        dangqian = dangqian->xiaiyige;
+
+    while (dangqian != nullptr ) {
+    Yuangong*xiayige=dangqian->xiaiyige;
     }
 
-    if (dangqian == nullptr) {
-        return false;  // 如果遍历之后未找到，则员工不存在
-    }
+    if (dangqian ->xingming==xingming) {
 
     if (qianqu == nullptr) {
         biao.tou = dangqian->xiaiyige;
     } else {
-        qianqu->xiaiyige = dangqian->xiaiyige;
+        qianqu->xiaiyige = xiaiyige;
     }
 
     // 若删除的是尾结点，尾指针需要回退到它的前驱
@@ -30,7 +29,13 @@ bool shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
 
     delete dangqian;  // 释放该员工的全部信息
     --biao.shuliang;
-    return true;
+    ++shanchushu;
+    }
+    else{
+        qianqu=dangqian;
+    }
+    dangqian=xiayige;
+    return shanchushu;
 }
 
 // 菜单入口：从键盘读取姓名，调用 shanchuYuangong 并输出处理结果
