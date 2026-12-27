@@ -6,14 +6,37 @@ using namespace std;
 // 参数：biao     -- 员工表
 //       xingming -- 待查找员工的姓名
 // 返回：找到并打印返回 true，未找到返回 false
-int  chazhaoYuangong(YuanGongBiao& biao, const string& xingming) {
+YuanGong* anzhaoXingming(YuanGongBiao& biao, const string& xingming) {
+    YuanGong* zhaodao = biao.tou;
+    while (zhaodao != nullptr) {
+        if (zhaodao->xingming == xingming) {
+            return zhaodao;
+        }
+        zhaodao = zhaodao->xiayige;
+    }
+    return nullptr;
+}
+
+void qukongge(string&zifuchuan)
+{
+    const string kong="\t\r\n";
+    size_t yi=
+    zifuchuan.find_first_not_of(kong);//yi=第一个非空字符的下标
+    if(yi==string::npos){
+        zifuchuan.clear();
+        return;
+    }
+    zifuchuan=zifuchuan.substr(yi,zifuchuan.find_last_not_of(kong)-yi+1);
+}
+
+int  chazhaoYuangong( YuanGongBiao& biao,  string& xingming) {
     YuanGong* zhaodao = anzhaoXingming(biao, xingming);
     if (zhaodao == nullptr) {
         cout << "未找到姓名为 " << xingming << " 的员工。\n";
         return 0;
     }
 int zhaodaoshu=0;
-if(p->xingming==xingming)
+if(zhaodao->xingming==xingming)
 {
     cout << "姓名：" << zhaodao->xingming << '\n'
               << "性别：" << zhaodao->xingbie << '\n'
@@ -25,11 +48,20 @@ if(p->xingming==xingming)
     return zhaodaoshu ;
 }
 
-void chazhaoYuangongCaidan(const YuanGongBiao& biao) {
+void chazhaoYuangongCaidan( YuanGongBiao& biao) {
     cout << "请输入要查找的员工姓名：";
     string xingming;
-    getline(cin, xingming);
+    if (!getline(cin,xingming))
+    {
+        return;
 
+    }
+    qukongge(xingming);
+if(xingming.empty())
+{
+    cout<<"姓名不能为空。\n";
+    return;
+}
     chazhaoYuangong(biao, xingming);
 }
 
