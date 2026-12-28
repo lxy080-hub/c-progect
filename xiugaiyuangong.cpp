@@ -1,6 +1,7 @@
-#include<iosream>
+#include<iostream>
 #include"yuangong.h"
 #include<string>
+#include<limits>
 using namespace std;
 void xiugaiyuangong(YuanGongBiao&biao)
 {
