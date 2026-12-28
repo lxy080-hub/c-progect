@@ -1,7 +1,7 @@
 #include "yuangong.h"
 
 #include <iostream>
-
+using namespace std;
 
 // 返回：删除成功返回 true，表中没有该姓名返回 false
 int shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
@@ -40,15 +40,23 @@ int shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
 
 // 菜单入口：从键盘读取姓名，调用 shanchuYuangong 并输出处理结果
 void shanchuYuangongCaidan(YuanGongBiao& biao) {
-    std::cout << "请输入要删除的员工姓名：";
+    cout << "请输入要删除的员工姓名：";
     string xingming;
-    std::getline(std::cin, xingming);
+   if (!getline(cin, xingming))
+   {
+       return;
+   }
+qukongge(xingming);
+if (xingming.empty()) {
+    cout << "姓名不能为空，已取消删除。\n";
+    return;
+}
 
     if (shanchuYuangong(biao, xingming)) {
-        std::cout << "删除成功，员工 " << xingming
+        cout << "删除成功，员工 " << xingming
                   << " 的信息已移除，当前共 " << biao.shuliang << " 人。\n";
     } else {
-        std::cout << "删除失败，未找到姓名为 " << xingming << " 的员工。\n";
+        cout << "删除失败，未找到姓名为 " << xingming << " 的员工。\n";
     }
 }
 
