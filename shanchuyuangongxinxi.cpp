@@ -1,9 +1,11 @@
 #include "yuangong.h"
-
+#include <string>
 #include <iostream>
 using namespace std;
 
-// 返回：删除成功返回 true，表中没有该姓名返回 false
+void qukongge(string& zifuchuan);
+
+//返回删除条数
 int shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
     int shanchushu=0;
     YuanGong* qianqu = nullptr;
@@ -11,15 +13,15 @@ int shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
 
 
     while (dangqian != nullptr ) {
-    Yuangong*xiayige=dangqian->xiaiyige;
-    }
+    YuanGong*xiayige=dangqian->xiayige;
+
 
     if (dangqian ->xingming==xingming) {
 
     if (qianqu == nullptr) {
-        biao.tou = dangqian->xiaiyige;
+        biao.tou = dangqian->xiayige;
     } else {
-        qianqu->xiaiyige = xiaiyige;
+        qianqu->xiayige = xiayige;
     }
 
     // 若删除的是尾结点，尾指针需要回退到它的前驱
@@ -35,6 +37,7 @@ int shanchuYuangong(YuanGongBiao& biao, const string& xingming) {
         qianqu=dangqian;
     }
     dangqian=xiayige;
+    }
     return shanchushu;
 }
 
@@ -46,7 +49,9 @@ void shanchuYuangongCaidan(YuanGongBiao& biao) {
    {
        return;
    }
-qukongge(xingming);
+
+
+   qukongge(xingming);
 if (xingming.empty()) {
     cout << "姓名不能为空，已取消删除。\n";
     return;
@@ -58,5 +63,16 @@ if (xingming.empty()) {
     } else {
         cout << "删除失败，未找到姓名为 " << xingming << " 的员工。\n";
     }
+}
+void qukongge(string&zifuchuan)
+{
+    const string kong="\t\r\n";
+    size_t yi=
+    zifuchuan.find_first_not_of(kong);//yi=第一个非空字符的下标
+    if(yi==string::npos){
+        zifuchuan.clear();
+        return;
+    }
+    zifuchuan=zifuchuan.substr(yi,zifuchuan.find_last_not_of(kong)-yi+1);
 }
 
